@@ -1,146 +1,116 @@
-# BITEX E-Commerce
+# Nexora
 
-## Full Stack E-Commerce Website (+ Dashboard) with Next.js 16: React, Typescript, Tailwindcss, Prisma, PostgreSQL, NextAuth, Redux
+Full-stack electronics e-commerce storefront and admin dashboard.
 
-![Fullstack E-Commerce Website](https://res.cloudinary.com/drokemaoa/image/upload/v1709638892/bitexPoster.png)
+Built with Next.js 16, React, TypeScript, Tailwind CSS, Prisma, PostgreSQL, NextAuth, and Redux.
 
-## Overview
-
-Bitex is a full-stack E-Commerce project developed with Next.js 16, featuring a range of technologies including React, Typescript, Tailwindcss, Prisma, PostgreSQL, NextAuth, and Redux.
-
-⚠️ `Note:` This project is a personal endeavor created for portfolio purposes and is not associated with any real business or project.
+This is a demonstration project and is not associated with a real business.
 
 ---
 
-## 📦 Monorepo
+## Monorepo
 
-This repository is now structured as a **Turborepo monorepo** managed with `pnpm` workspaces. The Next.js storefront lives in `apps/store`, and shared code is published under `packages/*`.
-
----
-
-## 🗄️ Looking for the original MongoDB version?
-
-> ### 🧭 `main` is now **Turborepo + PostgreSQL**
->
-> The original **single-package, MongoDB** codebase has been **preserved unchanged** on a dedicated branch:
->
-> ### 👉 Branch: [`legacy/mongo-monolith`](https://github.com/HosseinNamvar/bitex/tree/legacy/mongo-monolith)
->
-> Check it out locally with:
->
-> ```shell
-> git checkout legacy/mongo-monolith
-> ```
->
-> Use this branch if you want to see the project as it was **before** the monorepo restructure and the Postgres migration. It is kept for historical / portfolio reference and is **not** receiving new updates.
+This repository is a **Turborepo** workspace managed with `pnpm`. The Next.js store lives in `apps/store`. Shared tooling lives in `packages/*`.
 
 ---
 
-## 🔗 Live Version
+## Original MongoDB version
 
-[https://bitex.namvar.dev](https://bitex.namvar.dev) ⤴️
+`main` uses **Turborepo + PostgreSQL**.
+
+The earlier single-package MongoDB codebase is kept on the `legacy/mongo-monolith` branch for historical reference and is not receiving updates:
+
+```shell
+git checkout legacy/mongo-monolith
+```
 
 ---
 
-### 🖥️ Admin Dashboard Features
+## Admin dashboard
 
-#### 🔐 Authentication
+### Authentication
 
-- Credential authentication for Dashboard using NextAuth.
+- Credential authentication for the dashboard using NextAuth.
 
-#### 📁 Category Management
+### Category management
 
-- Advanced category management, including combining categories.
-- Add, update, and delete categories and subcategories.
-- Dedicated **specifications** for every category.
+- Combine categories, plus add, update, and delete categories and subcategories.
+- Dedicated specifications for every category.
 
-#### 🏭 Brands and Products
+### Brands and products
 
 - Add and delete products with category-specific specifications.
 - Add, update, and delete brands.
 
-#### 📋 Traffic Report
+### Traffic report
 
 - Reports on user page visits.
 
 ---
 
-### 🛍️ E-Commerce Store Features
+## Storefront
 
-#### 🎨 UI Features
+### UI
 
-- Full responsiveness
-- CSS animations and effects
-- Skeleton loadings (without using external library )to have seamless page navigation experience.
-- Custom made UI Components (no external library):
+- Responsive layout, CSS animations, and custom skeleton loading.
+- Custom UI components (no component library): price range slider, checkbox, dropdown, popups, and buttons.
+- Homepage slider built from scratch with mouse drag and touch support.
+- Shopping cart managed with Redux.
+- Product gallery and categories loaded from the database.
 
-  - Price range slider
-  - CheckBox
-  - DropDownList
-  - Popups
-  - Button
+### Filter and sort
 
-- Interactive Homepage Slider
+- Filter products by price, brand, and availability.
+- Sort the product list by name or price.
 
-  - Crafted from scratch without using any Library
-  - Supports both Mouse Drag and `TouchInput`
+### Backend
 
-- Shopping cart management with **Redux**.
-- Product gallery to showcase items attractively.
-- Dynamically Loading Categories (List) from Database
+- PostgreSQL via Prisma ORM, with committed migrations in `apps/store/prisma/migrations/`.
+- Server-side form validation with Zod.
 
-#### 🔍 Filter and Sort
+---
 
-- Advanced filters products by Price, Brand, and Availability.
-- Sorting options in product list page (sort by name and price).
+## Getting started
 
-#### ⚙️ Backend
-
-- Interaction with PostgreSQL database using Prisma ORM.
-- Relational schema with Prisma migrations (see `apps/store/prisma/migrations/`).
-- Server-side form data validation using ZOD.
-
-## 🚀 Getting Started
-
-### 💾 Cloning the repository
+### Clone
 
 ```shell
-git clone https://github.com/HosseinNamvar/bitex.git
+git clone <repository-url>
 ```
 
-### 📥 Install packages
+### Install
 
-From the repository root (pnpm workspaces):
+From the repository root:
 
 ```shell
 pnpm install
 ```
 
-### 🛠️ Setup .env file
+### Environment
 
 Create `apps/store/.env` with:
 
 ```shell
-DATABASE_URL=        # PostgreSQL connection string, e.g. postgresql://user:pass@host:5432/bitex
+DATABASE_URL=        # PostgreSQL connection string, e.g. postgresql://user:pass@host:5432/nexora
 NEXTAUTH_SECRET=
 CLOUDINARY_URL=      # Hosting address for product images
 ```
 
-#### ⬆️ Setup Prisma
+### Prisma
 
 Apply the committed Postgres migrations:
 
 ```shell
-pnpm --filter bitex-store exec prisma migrate deploy
+pnpm --filter nexora-store exec prisma migrate deploy
 ```
 
-For local development against a fresh database, you can use:
+For local development against a fresh database:
 
 ```shell
-pnpm --filter bitex-store exec prisma migrate dev
+pnpm --filter nexora-store exec prisma migrate dev
 ```
 
-#### 🚀 Start the app
+### Start
 
 From the repo root (runs through Turborepo):
 

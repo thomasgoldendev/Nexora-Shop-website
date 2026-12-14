@@ -3,5 +3,5 @@
     "source.fixAll.eslint": "always"
   },
   "editor.formatOnSave": true,
-  "cSpell.words": ["BITEX", "cuid", "NEXTAUTH"]
+  "cSpell.words": ["NEXORA", "cuid", "NEXTAUTH"]
 }

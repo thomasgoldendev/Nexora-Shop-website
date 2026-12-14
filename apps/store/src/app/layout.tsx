@@ -8,7 +8,7 @@ const outfitFont = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "BITEX",
+  title: "Nexora",
   description: "Electronic Shop",
 };
 
