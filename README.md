@@ -6,6 +6,8 @@ Built with Next.js 16, React, TypeScript, Tailwind CSS, Prisma, PostgreSQL, Next
 
 This is a demonstration project and is not associated with a real business.
 
+![Nexora storefront](./dashboard.png)
+
 ---
 
 ## Monorepo
